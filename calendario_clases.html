@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Clases 2026</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .info-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .info-box h3 {
+            color: #ff6b35;
+            margin-top: 0;
+        }
+        
+        .calendars-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .month-calendar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .month-title {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .day-header {
+            text-align: center;
+            font-weight: bold;
+            color: #666;
+            padding: 10px 5px;
+            font-size: 0.9em;
+        }
+        
+        .day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            font-size: 0.9em;
+            cursor: default;
+        }
+        
+        .day.empty {
+            background: transparent;
+        }
+        
+        .day.normal {
+            background: transparent;
+            color: #333;
+        }
+        
+        .day.weekend {
+            background: transparent;
+            color: #999;
+        }
+        
+        .day.class-day {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .day.excluded {
+            background: #ffcccb;
+            color: #999;
+            position: relative;
+        }
+        
+        .day.excluded::before {
+            content: '✗';
+            position: absolute;
+            font-size: 1.5em;
+            color: #d32f2f;
+            font-weight: bold;
+        }
+        
+        .day.holiday {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+        }
+        
+        .class-counter {
+            text-align: center;
+            font-size: 1.2em;
+            color: white;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .class-counter strong {
+            font-size: 2em;
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 Calendario de Clases 2026</h1>
+        <p>Martes y Jueves | Febrero - Mayo</p>
+    </div>
+    
+    <div class="class-counter">
+        Total de días de clase
+        <strong>23 días</strong>
+    </div>
+    
+    <div class="info-box">
+        <h3>📅 Información del curso</h3>
+        <ul>
+            <li><strong>Inicio:</strong> Martes 17 de febrero de 2026</li>
+            <li><strong>Fin:</strong> Jueves 14 de mayo de 2026</li>
+            <li><strong>Días de clase:</strong> Martes y Jueves</li>
+            <li><strong>Días excluidos:</strong>
+                <ul>
+                    <li>26 de marzo de 2026 (jueves)</li>
+                    <li>30 de marzo - 6 de abril: Semana Santa</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="calendars-container">
+        <!-- Febrero 2026 -->
+        <div class="month-calendar">
+            <div class="month-title">Febrero 2026</div>
+            <div class="calendar-grid">
+                <div class="day-header">L</div>
+                <div class="day-header">M</div>
+                <div class="day-header">X</div>
+                <div class="day-header">J</div>
+                <div class="day-header">V</div>
+                <div class="day-header">S</div>
+                <div class="day-header">D</div>
+                
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day weekend">1</div>
+                <div class="day normal">2</div>
+                <div class="day normal">3</div>
+                <div class="day normal">4</div>
+                <div class="day normal">5</div>
+                <div class="day normal">6</div>
+                <div class="day weekend">7</div>
+                <div class="day weekend">8</div>
+                <div class="day normal">9</div>
+                <div class="day normal">10</div>
+                <div class="day normal">11</div>
+                <div class="day normal">12</div>
+                <div class="day normal">13</div>
+                <div class="day weekend">14</div>
+                <div class="day weekend">15</div>
+                <div class="day normal">16</div>
+                <div class="day class-day" title="Día de clase 1">17</div>
+                <div class="day normal">18</div>
+                <div class="day class-day" title="Día de clase 2">19</div>
+                <div class="day normal">20</div>
+                <div class="day weekend">21</div>
+                <div class="day weekend">22</div>
+                <div class="day normal">23</div>
+                <div class="day class-day" title="Día de clase 3">24</div>
+                <div class="day normal">25</div>
+                <div class="day class-day" title="Día de clase 4">26</div>
+                <div class="day normal">27</div>
+                <div class="day weekend">28</div>
+            </div>
+        </div>
+        
+        <!-- Marzo 2026 -->
+        <div class="month-calendar">
+            <div class="month-title">Marzo 2026</div>
+            <div class="calendar-grid">
+                <div class="day-header">L</div>
+                <div class="day-header">M</div>
+                <div class="day-header">X</div>
+                <div class="day-header">J</div>
+                <div class="day-header">V</div>
+                <div class="day-header">S</div>
+                <div class="day-header">D</div>
+                
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day weekend">1</div>
+                <div class="day normal">2</div>
+                <div class="day class-day" title="Día de clase 5">3</div>
+                <div class="day normal">4</div>
+                <div class="day class-day" title="Día de clase 6">5</div>
+                <div class="day normal">6</div>
+                <div class="day weekend">7</div>
+                <div class="day weekend">8</div>
+                <div class="day normal">9</div>
+                <div class="day class-day" title="Día de clase 7">10</div>
+                <div class="day normal">11</div>
+                <div class="day class-day" title="Día de clase 8">12</div>
+                <div class="day normal">13</div>
+                <div class="day weekend">14</div>
+                <div class="day weekend">15</div>
+                <div class="day normal">16</div>
+                <div class="day class-day" title="Día de clase 9">17</div>
+                <div class="day normal">18</div>
+                <div class="day class-day" title="Día de clase 10">19</div>
+                <div class="day normal">20</div>
+                <div class="day weekend">21</div>
+                <div class="day weekend">22</div>
+                <div class="day normal">23</div>
+                <div class="day class-day" title="Día de clase 11">24</div>
+                <div class="day normal">25</div>
+                <div class="day excluded" title="No hay clase - Excluido">26</div>
+                <div class="day normal">27</div>
+                <div class="day weekend">28</div>
+                <div class="day weekend">29</div>
+                <div class="day holiday" title="Semana Santa">30</div>
+                <div class="day holiday" title="Semana Santa">31</div>
+            </div>
+        </div>
+        
+        <!-- Abril 2026 -->
+        <div class="month-calendar">
+            <div class="month-title">Abril 2026</div>
+            <div class="calendar-grid">
+                <div class="day-header">L</div>
+                <div class="day-header">M</div>
+                <div class="day-header">X</div>
+                <div class="day-header">J</div>
+                <div class="day-header">V</div>
+                <div class="day-header">S</div>
+                <div class="day-header">D</div>
+                
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day holiday" title="Semana Santa">1</div>
+                <div class="day holiday" title="Semana Santa">2</div>
+                <div class="day holiday" title="Semana Santa">3</div>
+                <div class="day holiday" title="Semana Santa">4</div>
+                <div class="day holiday" title="Semana Santa">5</div>
+                <div class="day holiday" title="Semana Santa">6</div>
+                <div class="day class-day" title="Día de clase 12">7</div>
+                <div class="day normal">8</div>
+                <div class="day class-day" title="Día de clase 13">9</div>
+                <div class="day normal">10</div>
+                <div class="day weekend">11</div>
+                <div class="day weekend">12</div>
+                <div class="day normal">13</div>
+                <div class="day class-day" title="Día de clase 14">14</div>
+                <div class="day normal">15</div>
+                <div class="day class-day" title="Día de clase 15">16</div>
+                <div class="day normal">17</div>
+                <div class="day weekend">18</div>
+                <div class="day weekend">19</div>
+                <div class="day normal">20</div>
+                <div class="day class-day" title="Día de clase 16">21</div>
+                <div class="day normal">22</div>
+                <div class="day class-day" title="Día de clase 17">23</div>
+                <div class="day normal">24</div>
+                <div class="day weekend">25</div>
+                <div class="day weekend">26</div>
+                <div class="day normal">27</div>
+                <div class="day class-day" title="Día de clase 18">28</div>
+                <div class="day normal">29</div>
+                <div class="day class-day" title="Día de clase 19">30</div>
+            </div>
+        </div>
+        
+        <!-- Mayo 2026 -->
+        <div class="month-calendar">
+            <div class="month-title">Mayo 2026</div>
+            <div class="calendar-grid">
+                <div class="day-header">L</div>
+                <div class="day-header">M</div>
+                <div class="day-header">X</div>
+                <div class="day-header">J</div>
+                <div class="day-header">V</div>
+                <div class="day-header">S</div>
+                <div class="day-header">D</div>
+                
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day empty"></div>
+                <div class="day normal">1</div>
+                <div class="day weekend">2</div>
+                <div class="day weekend">3</div>
+                <div class="day normal">4</div>
+                <div class="day class-day" title="Día de clase 20">5</div>
+                <div class="day normal">6</div>
+                <div class="day class-day" title="Día de clase 21">7</div>
+                <div class="day normal">8</div>
+                <div class="day weekend">9</div>
+                <div class="day weekend">10</div>
+                <div class="day normal">11</div>
+                <div class="day class-day" title="Día de clase 22">12</div>
+                <div class="day normal">13</div>
+                <div class="day class-day" title="Día de clase 23 - ÚLTIMO DÍA">14</div>
+                <div class="day normal">15</div>
+                <div class="day weekend">16</div>
+                <div class="day weekend">17</div>
+                <div class="day normal">18</div>
+                <div class="day normal">19</div>
+                <div class="day normal">20</div>
+                <div class="day normal">21</div>
+                <div class="day normal">22</div>
+                <div class="day weekend">23</div>
+                <div class="day weekend">24</div>
+                <div class="day normal">25</div>
+                <div class="day normal">26</div>
+                <div class="day normal">27</div>
+                <div class="day normal">28</div>
+                <div class="day normal">29</div>
+                <div class="day weekend">30</div>
+                <div class="day weekend">31</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="legend">
+        <div class="legend-item">
+            <div class="legend-box" style="background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);"></div>
+            <span><strong>Día de clase</strong></span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-box" style="background: #ffcccb;"></div>
+            <span>Día excluido</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-box" style="background: #fff3cd;"></div>
+            <span>Semana Santa</span>
+        </div>
+    </div>
+    
+</body>
+</html>
